@@ -1,20 +1,82 @@
 
 package studentmanagement;
 
-public class Student {
-    int studentId;
-    String studentName;
-    String course;
+public class Student extends Person {
 
-    public Student(int studentId, String studentName, String course) {
+    private int studentId;
+    private String course;
+    private double marks;
+
+    private static int studentCount = 0;
+
+    public Student(int studentId, String name,
+                   String course, int age, double marks) {
+
+        super(name, age);
+
         this.studentId = studentId;
-        this.studentName = studentName;
+        this.course = course;
+        this.marks = marks;
+
+        studentCount++;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public double getMarks() {
+        return marks;
+    }
+
+    public void setCourse(String course) {
         this.course = course;
     }
 
-    public void displayStudent() {
-        System.out.println("Student ID: " + studentId);
-        System.out.println("Student Name: " + studentName);
-        System.out.println("Course: " + course);
+    public void setMarks(double marks) {
+        this.marks = marks;
+    }
+
+    public static int getStudentCount() {
+        return studentCount;
+    }
+
+    @Override
+    public void displayDetails() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Student ID   : " + studentId);
+        System.out.println("Name         : " + getName());
+        System.out.println("Course       : " + course);
+        System.out.println("Age          : " + getAge());
+        System.out.println("Marks        : " + marks);
+        System.out.println("Grade        : " + getGrade());
+        System.out.println("--------------------------------");
+    }
+
+    public String getGrade() {
+
+        if (marks >= 90)
+            return "A+";
+        if (marks >= 80)
+            return "A";
+        if (marks >= 70)
+            return "B";
+        if (marks >= 60)
+            return "C";
+        if (marks >= 40)
+            return "D";
+
+        return "Fail";
+    }
+
+    public String toFileRecord() {
+
+        return studentId + "|" + getName() + "|" +
+               course + "|" + getAge() + "|" + marks;
     }
 }
